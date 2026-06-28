@@ -323,6 +323,7 @@ ocaml/Makefile.config: $(TOOLCHAIN) $(TOOLCHK) | ocaml
 	cd ocaml && \
 	  PATH="$$PWD/../$(BLDBIN):$$PATH" \
 	  ./configure \
+		CPPFLAGS="-DCAML_RUNTIME_EVENTS_INPROCESS" \
 		--target=$(STDARCH)-unikraft-ocaml \
 		--prefix="$$OCUKPREFIX/lib/$(OCAMLPKG)" \
 		--disable-shared \
