@@ -405,8 +405,6 @@ build: [
     "LIB=%%{lib}%%"
     "SHARE=%%{share}%%"
     "OCUKARCH=%s"
-    "OCUKEXTRACONFIGUREFLAGS=--disable-function-sections"
-      { os = "cygwin" | os = "windows" | os = "macos" }
     "%%{name}%%.install"
   ]
 ]
