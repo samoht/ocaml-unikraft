@@ -335,6 +335,7 @@ ocaml/Makefile.config: $(TOOLCHAIN) $(TOOLCHK) | ocaml
 		--enable-runtime-search-target \
 		--enable-flambda \
 		$$(ocamlc -vnum 2>/dev/null | grep -q '^5\.3\.' || echo --enable-lto) \
+		--disable-cfi \
 		$(OCUKEXTRACONFIGUREFLAGS)
 
 $(OCAMLBUILT): ocaml/Makefile.config | _build
