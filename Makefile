@@ -145,6 +145,8 @@ fullconfigs:
 	    done \
 	  done \
 	done
+	+$(MAKE) OCUKPLAT=qemu OCUKARCH=arm64 OCUKEXTLIBS=musl \
+	  OCUKCONFIGOPTS=smp fullconfig
 
 else # $(OCUKCUSTOMCFGDIR) != ""
 

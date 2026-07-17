@@ -1,3 +1,5 @@
 # SPDX-License-Identifier: MIT
-CONFIG_UKPLAT_LCPU_MAXCOUNT=4
+CONFIG_UKPLAT_LCPU_MAXCOUNT=16
 CONFIG_HAVE_SMP=y
+# One domain slot per logical CPU (opts/base caps the runtime at d=1)
+CONFIG_LIBPOSIX_ENVIRON_ENVP1="OCAMLRUNPARAM=d=16"

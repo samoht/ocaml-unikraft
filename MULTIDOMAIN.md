@@ -17,10 +17,10 @@ The main domain works, so the failure only shows once a second domain is
 spawned.
 
 Fix: set `d` to the number of domains the guest should support. The
-`qemu-arm64-musl-smp` config uses `d=4`, matching its logical-CPU count.
+`qemu-arm64-musl-smp` config uses `d=16`, matching its logical-CPU count.
 
 ```
-CONFIG_LIBPOSIX_ENVIRON_ENVP1="OCAMLRUNPARAM=d=4"
+CONFIG_LIBPOSIX_ENVIRON_ENVP1="OCAMLRUNPARAM=d=16"
 ```
 
 With this alone the domains run and join correctly (the workers are
@@ -31,7 +31,7 @@ the SMP config and the Unikraft source fixes below.
 ## SMP config (`dummykernel/config/opts/smp`, `qemu-arm64-musl-smp.fullconfig`)
 
 ```
-CONFIG_UKPLAT_LCPU_MAXCOUNT=4
+CONFIG_UKPLAT_LCPU_MAXCOUNT=16
 CONFIG_HAVE_SMP=y
 ```
 
